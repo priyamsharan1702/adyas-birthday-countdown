@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adya's Birthday Countdown</title>
+
+  <!-- Confetti / Fireworks -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ff9ad5, #7b2ff7, #0b032d);
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 40px 45px;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 40px rgba(255, 154, 213, 0.4);
+      max-width: 460px;
+      width: 90%;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .love-text {
+      font-size: 15px;
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 18px 8px;
+      border-radius: 14px;
+    }
+
+    .number {
+      font-size: 34px;
+      font-weight: bold;
+    }
+
+    .label {
+      font-size: 11px;
+      margin-top: 6px;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container" id="container">
+    <h1>Happy Birthday Adya 🎂</h1>
+    <p class="love-text">I love you a lot, my babygirl 💖</p>
+
+    <div class="countdown">
+      <div class="time-box">
+        <div class="number" id="days">00</div>
+        <div class="label">DAYS</div>
+      </div>
+      <div class="time-box">
+        <div class="number" id="hours">00</div>
+        <div class="label">HOURS</div>
+      </div>
+      <div class="time-box">
+        <div class="number" id="minutes">00</div>
+        <div class="label">MINUTES</div>
+      </div>
+      <div class="time-box">
+        <div class="number" id="seconds">00</div>
+        <div class="label">SECONDS</div>
+      </div>
+    </div>
+
+    <div class="footer">Counting every moment until your special day ✨</div>
+  </div>
+
+  <script>
+    // 🎂 ADYA'S BIRTHDAY — 27 DECEMBER 2025, 12:00 AM
+    const birthday = new Date("2025-12-27T00:00:00").getTime();
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const container = document.getElementById("container");
+
+    let celebrated = false;
+
+    function fireworks() {
+      const duration = 5 * 1000;
+      const end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 6,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 }
+        });
+        confetti({
+          particleCount: 6,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    }
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = birthday - now;
+
+      if (diff <= 0 && !celebrated) {
+        celebrated = true;
+
+        container.innerHTML = `
+          <h1>🎉 Happy Birthday Adya 🎉</h1>
+          <p class="love-text">I love you a lot, my babygirl 💖</p>
+          <div class="footer">Today the universe celebrates you ✨</div>
+        `;
+
+        fireworks();
+        setInterval(fireworks, 6000);
+        return;
+      }
+
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        daysEl.textContent = String(days).padStart(2, "0");
+        hoursEl.textContent = String(hours).padStart(2, "0");
+        minutesEl.textContent = String(minutes).padStart(2, "0");
+        secondsEl.textContent = String(seconds).padStart(2, "0");
+      }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
